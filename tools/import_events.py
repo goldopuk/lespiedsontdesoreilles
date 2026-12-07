@@ -78,7 +78,7 @@ def main(disk):
 
     # ateliers, stages, cours, pratiques et bals récurrents : une fiche par événement Facebook, sans affiche du disque dur
     for e in fbmore.MORE:
-        slug = unique(f'{e["date"]}-{slugify(e["title"])}')
+        slug = unique(e.get("slug") or f'{e["date"]}-{slugify(e["title"])}')  # slug fixé : le titre a changé, pas l'adresse
         poster = e.get("poster") or f'fbcover-{e["fb"]}.jpg'
         poster = poster if (IMG_DIR / poster).exists() else None
         out.append({"kind": "event", "slug": slug, "title": e["title"], "date": e["date"], "end": e["end"], "place": e["place"],
