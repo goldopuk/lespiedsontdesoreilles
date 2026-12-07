@@ -73,6 +73,8 @@ def main():
                      "le service FormSubmit (formsubmit.co) à l'adresse e-mail de l'association, uniquement pour répondre à votre demande. "
                      "Elles ne sont pas utilisées à d'autres fins. Pour exercer vos droits (accès, suppression), écrivez à "
                      "lespiedsontdesoreilles@gmail.com.</p>")
+            body += ("<p><strong>Mesure d'audience :</strong> les visites sont comptées avec GoatCounter (goatcounter.com), "
+                     "un outil sans cookie qui ne permet pas à l'association de vous identifier.</p>")
         body = (f'<article class="post"><p><a href="../index.html">← Accueil</a></p>'
                 f'<h1>{html.escape(title)}</h1><div class="post-body">{body}</div></article>')
         write(ROOT / slug / "index.html", bn.page(title, body, "../"))

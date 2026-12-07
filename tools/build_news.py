@@ -202,6 +202,7 @@ def page(title, body, prefix, description="", body_class="", image="images/logo-
   </footer>
   <script defer src="{prefix}js/menu.js"></script>
   <script defer src="{prefix}js/videos.js"></script>
+  <script data-goatcounter="https://lespiedsontdesoreilles.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 """
