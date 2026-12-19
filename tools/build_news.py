@@ -464,8 +464,12 @@ def main():
     today = datetime.date.today().isoformat()
     up = upcoming_events(posts)
     past = [p for p in posts if p["date"][:10] < today][:HOME_PAST_COUNT]
-    block = ('<h3>À venir</h3>\n      <div class="news-grid">' + "".join(card(p, "") for p in up) + "</div>\n"
-             '      <h3>Derniers événements passés</h3>\n      <div class="news-grid">' + "".join(card(p, "") for p in past) + "</div>\n"
+    def hcard(p):  # carte de l'accueil, avec sa date pour le script js/home-news.js
+        return card(p, "").replace('<a class="news-card"', f'<a class="news-card" data-date="{p["date"][:10]}"', 1)
+    block = ('<div class="home-news" data-past="' + str(HOME_PAST_COUNT) + '">\n'
+             '      <h3 class="home-up">À venir</h3>\n      <div class="news-grid home-up-grid">' + "".join(hcard(p) for p in up) + "</div>\n"
+             '      <h3 class="home-past">Derniers événements passés</h3>\n      <div class="news-grid home-past-grid">' + "".join(hcard(p) for p in past) + "</div>\n"
+             '      </div>\n'
              '      <p><a class="button" href="actualites.html">Toutes les actualités et anciens événements</a></p>')
     idx = ROOT / "index.html"
     s = idx.read_text()
