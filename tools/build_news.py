@@ -20,6 +20,7 @@ IMG_DIR = ROOT / "images" / "affiches"
 MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
           "septembre", "octobre", "novembre", "décembre"]
 HOME_COUNT = 6
+HOME_PAST_COUNT = 3
 # articles WordPress retirés du site (événement annulé, etc.) : slug WordPress d'origine
 EXCLUDED = {"electrofaune"}
 # adresse (nom de fichier) à conserver quand le titre change : slug WordPress d'origine -> nom de la page dans posts/
@@ -460,7 +461,11 @@ def main():
     (ROOT / "actualites.html").write_text(page("Actualités", "\n".join(parts), "", "Toutes les actualités de l'association", "archive"))
 
     # bloc de l'accueil
-    block = ('<div class="news-grid">' + "".join(card(p, "") for p in posts[:HOME_COUNT]) + "</div>\n"
+    today = datetime.date.today().isoformat()
+    up = upcoming_events(posts)
+    past = [p for p in posts if p["date"][:10] < today][:HOME_PAST_COUNT]
+    block = ('<h3>À venir</h3>\n      <div class="news-grid">' + "".join(card(p, "") for p in up) + "</div>\n"
+             '      <h3>Derniers événements passés</h3>\n      <div class="news-grid">' + "".join(card(p, "") for p in past) + "</div>\n"
              '      <p><a class="button" href="actualites.html">Toutes les actualités et anciens événements</a></p>')
     idx = ROOT / "index.html"
     s = idx.read_text()
